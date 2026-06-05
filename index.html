@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Abdulghani Ibrahim | AI Engineer & Full Stack Developer | Abu Dhabi</title>
+  <meta name="description" content="Premium AI Engineer & Full Stack Developer in Abu Dhabi. Build AI Chatbots, RAG Systems, AI Agents, Web Apps & Business Automation for UAE businesses.">
+  <meta name="keywords" content="AI Engineer, Full Stack Developer, UAE, Abu Dhabi, AI Chatbots, RAG Systems, AI Agents, Web Development, Business Automation">
+  <meta name="author" content="Abdulghani Ibrahim">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Abdulghani Ibrahim | AI Engineer & Full Stack Developer">
+  <meta property="og:description" content="Build AI-powered applications, intelligent chatbots, scalable web platforms, and business automation systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://abdulghani.dev">
+  <!-- Tailwind CSS (For production, use Tailwind CLI or PostCSS build) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- React, ReactDOM, and Babel for JSX support -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B1020;
+      color: #F8FAFC;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    /* Custom glassmorphism, gradients and scrollbar */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 2rem;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+      transform: translateY(-4px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #3B82F6, #06B6D4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(105deg, #3B82F6, #06B6D4);
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px -6px rgba(59,130,246,0.3);
+    }
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px -8px rgba(6,182,212,0.4);
+    }
+    .btn-outline {
+      border: 1px solid rgba(59,130,246,0.6);
+      background: rgba(17,24,39,0.5);
+      backdrop-filter: blur(4px);
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: #06B6D4;
+      background: rgba(6,182,212,0.1);
+      transform: scale(1.02);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111827;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3B82F6;
+      border-radius: 10px;
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+    .bg-grid {
+      background-image: radial-gradient(rgba(59,130,246,0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="bg-[#0B1020] font-sans antialiased bg-grid">
+
+  <!-- Main App - using React components style to mimic Next.js but fully functional static -->
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Simple intersection observer for scroll animations
+    const { useState, useEffect, useRef } = React;
+    
+    // Motion wrapper (since framer-motion UMD is loaded, we use React.createElement)
+    const motion = window.FramerMotion ? window.FramerMotion.motion : { div: ({children, ...props}) => React.createElement('div', props, children) };
+    
+    // Custom hook for animate on view
+    const useScrollReveal = () => {
+      const ref = useRef(null);
+      const [isVisible, setIsVisible] = useState(false);
+      useEffect(() => {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) setIsVisible(true);
+        }, { threshold: 0.1, triggerOnce: true });
+        if (ref.current) observer.observe(ref.current);
+        return () => observer.disconnect();
+      }, []);
+      return [ref, isVisible];
+    };
+
+    // Navbar Component
+    const Navbar = () => {
+      const [isOpen, setIsOpen] = useState(false);
+      const navLinks = ['Services', 'Projects', 'About', 'Contact'];
+      return (
+        <nav className="fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-5 bg-[#0B1020]/80 backdrop-blur-xl border-b border-white/5">
+          <div className="max-w-7xl mx-auto flex justify-between items-center">
+            <div className="flex items-center gap-2">
+              <div className="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg border border-white/10 overflow-hidden">
+                <img src="/abdu.jpeg" alt="Abdulghani Ibrahim logo" className="w-full h-full object-cover"/>
+              </div>
+              <span className="font-bold text-xl tracking-tight">Abdulghani <span className="text-cyan-400">Ibrahim</span></span>
+            </div>
+            <div className="hidden md:flex gap-8 text-gray-300 font-medium">
+              {navLinks.map(link => <a key={link} href={`#${link.toLowerCase()}`} className="hover:text-cyan-400 transition">{link}</a>)}
+              <a href="#contact" className="px-5 py-2 bg-blue-600/20 rounded-full text-sm font-semibold border border-blue-500/40 hover:bg-blue-600/40">Book a Call</a>
+            </div>
+            <button className="md:hidden text-2xl" onClick={() => setIsOpen(!isOpen)}><i className={`fas ${isOpen ? 'fa-times' : 'fa-bars'}`}></i></button>
+          </div>
+          {isOpen && <div className="md:hidden mt-4 flex flex-col gap-4 bg-[#111827]/90 backdrop-blur-lg p-5 rounded-2xl border border-blue-500/20">
+            {navLinks.map(link => <a key={link} href={`#${link.toLowerCase()}`} className="text-gray-200 hover:text-cyan-400" onClick={() => setIsOpen(false)}>{link}</a>)}
+            <a href="#contact" className="text-center bg-blue-600 py-2 rounded-full">Book a Consultation</a>
+          </div>}
+        </nav>
+      );
+    };
+
+    // Hero Section
+    const Hero = () => {
+      const [ref, isVisible] = useScrollReveal();
+      return (
+        <section id="home" className="relative pt-36 pb-20 md:pt-44 md:pb-28 px-6 overflow-hidden">
+          <div className="absolute top-40 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-[100px] -z-0 animate-float"></div>
+          <div className="absolute bottom-20 right-10 w-72 h-72 bg-cyan-500/20 rounded-full blur-[90px] -z-0"></div>
+          <div ref={ref} className="max-w-6xl mx-auto text-center relative z-2">
+            <div className={`transition-all duration-700 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+              <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 text-cyan-400 text-sm font-medium border border-blue-500/30 mb-6 backdrop-blur-sm">🚀 AI Engineer & Full Stack Developer — Abu Dhabi, UAE</span>
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.1]">Building <span className="gradient-text">AI-Powered</span> Futures</h1>
+              <p className="text-gray-300 text-lg md:text-2xl max-w-3xl mx-auto mt-6">I build AI-powered applications, intelligent chatbots, scalable web platforms, and business automation systems that help companies grow faster.</p>
+              <div className="flex flex-wrap justify-center gap-5 mt-10">
+                <a href="#contact" className="btn-primary px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg">📅 Book a Consultation</a>
+                <a href="#projects" className="btn-outline px-8 py-4 rounded-full text-white font-semibold text-lg">✨ View Projects</a>
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 max-w-3xl mx-auto">
+                <div className="glass-card p-4"><p className="text-2xl font-bold">5+ Years</p><p className="text-gray-400 text-sm">Experience</p></div>
+                <div className="glass-card p-4"><p className="text-2xl font-bold">AI & Full Stack</p><p className="text-gray-400 text-sm">Solutions</p></div>
+                <div className="glass-card p-4"><p className="text-2xl font-bold">🇦🇪 UAE Based</p><p className="text-gray-400 text-sm">Abu Dhabi</p></div>
+                <div className="glass-card p-4"><p className="text-2xl font-bold">🌍 Worldwide</p><p className="text-gray-400 text-sm">Remote Support</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Services Data
+    const services = [
+      { icon: "fa-comment-dots", title: "AI Chatbots", desc: "Custom AI assistants powered by company data." },
+      { icon: "fa-database", title: "RAG Systems", desc: "Knowledge-based AI search and document intelligence." },
+      { icon: "fa-robot", title: "AI Agents", desc: "Autonomous AI workflows and business automation." },
+      { icon: "fa-laptop-code", title: "Web Applications", desc: "Custom SaaS platforms and internal systems." },
+      { icon: "fa-globe", title: "Website Development", desc: "Modern business websites optimized for conversion." },
+      { icon: "fa-credit-card", title: "Payment Integration", desc: "Stripe, PayPal, and custom payment gateways." },
+      { icon: "fa-plug", title: "API Development", desc: "Secure and scalable backend integrations." },
+      { icon: "fa-cloud", title: "Cloud Deployment", desc: "AWS, Docker, CI/CD deployment." }
+    ];
+    const Services = () => {
+      const [ref, isVisible] = useScrollReveal();
+      return (
+        <section id="services" className="py-24 px-6 bg-[#0B1020]/50">
+          <div ref={ref} className={`max-w-7xl mx-auto transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">Premium <span className="gradient-text">AI & Dev Services</span></h2>
+            <p className="text-center text-gray-300 max-w-2xl mx-auto mb-16">End-to-end solutions from intelligent agents to full-stack applications.</p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {services.map((s, idx) => (
+                <div key={idx} className="glass-card p-6 rounded-2xl hover:shadow-2xl transition group">
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/5 text-cyan-400 shadow-sm transition group-hover:bg-cyan-500/15 group-hover:text-cyan-200">
+                    <i className={`fas ${s.icon} text-3xl`}></i>
+                  </div>
+                  <h3 className="text-xl font-bold mb-2 text-center">{s.title}</h3>
+                  <p className="text-gray-400 text-sm text-center">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Projects
+    const projects = [
+      { name: "Enterprise RAG Chatbot", problem: "Fragmented internal knowledge", solution: "AI-powered document Q&A", tech: "LangChain, Pinecone, Next.js", results: "80% faster info retrieval", demo: "#", github: "#", icon: "fa-comments" },
+      { name: "AI Customer Support Assistant", problem: "High ticket volume", solution: "Conversational AI agent", tech: "OpenAI, FastAPI, Twilio", results: "65% support automation", demo: "#", github: "#", icon: "fa-headset" },
+      { name: "Business Automation Agent", problem: "Repetitive workflows", solution: "Autonomous agent + Zapier", tech: "CrewAI, Python, AWS", results: "30h saved weekly", demo: "#", github: "#", icon: "fa-gears" },
+      { name: "Full Stack Management System", problem: "Legacy CRM", solution: "Modern ERP dashboard", tech: "Next.js, Node, PostgreSQL", results: "200% efficiency gain", demo: "#", github: "#", icon: "fa-sliders-h" },
+      { name: "Real Estate Lead Management", problem: "Lead disorganization", solution: "AI lead scoring & CRM", tech: "MongoDB, React, AI", results: "+45% conversions", demo: "#", github: "#", icon: "fa-home" },
+      { name: "Corporate Website + Payments", problem: "No e-commerce", solution: "Stripe + custom CMS", tech: "Tailwind, Node, Stripe", results: "$1.2M processed", demo: "#", github: "#", icon: "fa-credit-card" }
+    ];
+    const Projects = () => {
+      const [ref, isVisible] = useScrollReveal();
+      return (
+        <section id="projects" className="py-24 px-6">
+          <div ref={ref} className={`max-w-7xl mx-auto transition-all duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">Featured <span className="gradient-text">Projects</span></h2>
+            <p className="text-center text-gray-300 mb-16">Real-world AI & full-stack impact for global clients.</p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {projects.map((p, idx) => (
+                <div key={idx} className="glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-300">
+                  <div className="h-48 bg-gradient-to-br from-blue-900/40 to-cyan-900/30 flex items-center justify-center"><i className={`fas ${p.icon} text-6xl text-cyan-300/70`}></i></div>
+                  <div className="p-6">
+                    <h3 className="text-2xl font-bold mb-2">{p.name}</h3>
+                    <p className="text-sm text-gray-400"><span className="font-semibold text-white">Problem:</span> {p.problem}</p>
+                    <p className="text-sm text-gray-400 mt-1"><span className="font-semibold text-white">Solution:</span> {p.solution}</p>
+                    <p className="text-xs text-cyan-400 mt-2">{p.tech}</p>
+                    <p className="text-green-400 text-sm mt-2">📈 {p.results}</p>
+                    <div className="flex gap-4 mt-5">
+                      <a href="#" className="text-sm bg-blue-600/40 px-4 py-2 rounded-full hover:bg-blue-600 transition">Live Demo →</a>
+                      <a href="#" className="text-sm border border-white/20 px-4 py-2 rounded-full hover:bg-white/10"><i className="fab fa-github"></i> Code</a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // About
+    // About
+    const About = () => {
+      const [ref, isVisible] = useScrollReveal();
+      return (
+        <section id="about" className="py-24 px-6 bg-[#0B1020]/70">
+          <div ref={ref} className={`max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-center transition-all duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+            <div className="md:w-1/2">
+              <div className="glass-card p-2 rounded-3xl inline-block"><div className="bg-gradient-to-tr from-blue-600 to-cyan-500 rounded-2xl p-1"><img src="/abdu.jpeg" alt="Abdulghani" className="rounded-2xl w-full object-cover"/></div></div>
+            </div>
+            <div className="md:w-1/2">
+              <h2 className="text-4xl font-bold mb-4">AI Engineering & <span className="gradient-text">Full Stack Leadership</span></h2>
+              <p className="text-gray-300 leading-relaxed">Based in Abu Dhabi, I architect intelligent systems that merge frontier AI with robust software engineering. With deep expertise in RAG, LangChain, cloud infrastructure (AWS/Docker), and modern frameworks, I help businesses automate complex workflows, build conversational agents, and launch scalable digital products. My mission: deliver high-performance solutions that drive real ROI.</p>
+              <div className="grid grid-cols-2 gap-3 mt-8">
+                {["AI Engineering", "Full Stack Dev", "Cloud Infra", "Business Strategy"].map(item => <div key={item} className="flex items-center gap-2"><i className="fas fa-check-circle text-cyan-400"></i><span>{item}</span></div>)}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+    
+    // Tech Stack
+    const TechStack = () => {
+      const stacks = [{cat:"Frontend", items:["React","Next.js","TypeScript","TailwindCSS"]},{cat:"Backend",items:["Node.js","Express","FastAPI","Python"]},{cat:"Databases",items:["PostgreSQL","MongoDB"]},{cat:"AI/LLM",items:["OpenAI","LangChain","LangGraph","CrewAI","Vector DBs","RAG"]},{cat:"Cloud/DevOps",items:["AWS","Docker","GitHub Actions"]}];
+      return (
+        <section className="py-20 px-6">
+          <div className="max-w-7xl mx-auto"><h2 className="text-4xl font-bold text-center mb-6">Tech <span className="gradient-text">Stack & Expertise</span></h2>
+            <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-6 mt-8">
+              {stacks.map((s,i)=> (<div key={i} className="glass-card p-6 rounded-2xl"><h3 className="text-xl font-bold mb-3 text-cyan-400">{s.cat}</h3><div className="flex flex-wrap gap-2">{s.items.map(t=><span key={t} className="px-3 py-1 bg-white/5 rounded-full text-sm">{t}</span>)}</div></div>))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+    
+    // Why Me
+    const WhyMe = () => {
+      const reasons = ["Fast Delivery","Business-Focused Solutions","Scalable Architecture","AI Expertise","Reliable Communication","Long-Term Support"];
+      return (<section className="py-20 px-6 bg-[#111827]/30"><div className="max-w-7xl mx-auto text-center"><h2 className="text-4xl font-bold mb-12">Why <span className="gradient-text">Work With Me</span></h2><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{reasons.map(r=><div key={r} className="glass-card p-6 rounded-2xl flex flex-col items-center"><i className="fas fa-star text-3xl text-cyan-400 mb-3"></i><span className="font-bold text-xl">{r}</span></div>)}</div></div></section>);
+    };
+    
+    // Testimonials
+    const Testimonials = () => {
+      const t = [{name:"Omar Al Hamed", role:"CEO, NovaTech", text:"Built an enterprise RAG system that transformed our internal knowledge base. Incredible turnaround."},{name:"Sarah Johnson", role:"Founder, EcomFlow", text:"The AI chatbot integration boosted our customer support efficiency by 70%."},{name:"Khalid Al Mansoori", role:"Real Estate Director", text:"Delivered a lead management platform with AI scoring - pipeline grew 3x."}];
+      return (<section className="py-20 px-6"><div className="max-w-7xl mx-auto"><h2 className="text-4xl font-bold text-center mb-12">Client <span className="gradient-text">Testimonials</span></h2><div className="grid md:grid-cols-3 gap-6">{t.map((item,idx)=><div key={idx} className="glass-card p-6 rounded-2xl"><i className="fas fa-quote-left text-3xl text-blue-500/50 mb-3"></i><p className="text-gray-300 italic">“{item.text}”</p><div className="mt-4 font-bold">{item.name}</div><div className="text-sm text-cyan-400">{item.role}</div></div>)}</div></div></section>);
+    };
+    
+    // Contact Form
+    const Contact = () => {
+      const [form, setForm] = useState({name:"",email:"",message:""});
+      const handleSubmit = (e) => { e.preventDefault(); alert("✅ Thank you! Abdulghani will reply within 24 hours."); setForm({name:"",email:"",message:""}); };
+      return (<section id="contact" className="py-24 px-6"><div className="max-w-5xl mx-auto"><div className="glass-card p-8 md:p-12 rounded-3xl"><div className="grid md:grid-cols-2 gap-12 items-center"><div className="text-center md:text-left mx-auto max-w-md md:mx-0"><h2 className="text-4xl font-bold mb-4">Let's Build <span className="gradient-text">Something Great</span></h2><p className="text-gray-300 mb-6">UAE businesses, startups & enterprises — let’s scale with AI.</p><div className="space-y-4"><div className="flex flex-col items-center md:flex-row md:items-center gap-2"><i className="fab fa-whatsapp text-green-400 text-xl"></i> <span className="font-mono">+971 50 5032186</span></div><div className="flex flex-col items-center md:flex-row md:items-center gap-2"><i className="fas fa-envelope text-cyan-400 text-xl"></i> abdulaanni@gmail.com</div><div className="flex flex-col items-center md:flex-row md:items-center gap-2"><i className="fab fa-linkedin text-blue-400 text-xl"></i> /in/abdulghani</div><div className="flex flex-col items-center md:flex-row md:items-center gap-2"><i className="fab fa-github text-gray-300 text-xl"></i> abdulghanin</div><div className="flex flex-col items-center md:flex-row md:items-center gap-2"><i className="fas fa-map-marker-alt text-red-400 text-xl"></i> Abu Dhabi, UAE</div></div></div><div className="mx-auto max-w-md md:mx-0"><form onSubmit={handleSubmit} className="space-y-4"><input type="text" placeholder="Full Name" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="w-full p-3 rounded-xl bg-[#0F172A] border border-blue-500/30 focus:border-cyan-400 outline-none" required/><input type="email" placeholder="Email Address" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} className="w-full p-3 rounded-xl bg-[#0F172A] border border-blue-500/30 focus:border-cyan-400" required/><textarea rows="4" placeholder="Tell me about your project..." value={form.message} onChange={e=>setForm({...form,message:e.target.value})} className="w-full p-3 rounded-xl bg-[#0F172A] border border-blue-500/30"></textarea><button type="submit" className="btn-primary w-full py-3 rounded-xl font-bold text-lg">Send Message →</button></form><div className="mt-4 text-center"><a href="https://wa.me/971505032186" className="inline-flex items-center gap-2 bg-green-600/20 px-6 py-2 rounded-full border border-green-500"><i className="fab fa-whatsapp"></i> WhatsApp Now</a></div></div></div></div></div></section>);
+    };
+    
+    const FinalCTA = () => (<section className="py-20 px-6 text-center"><div className="max-w-4xl mx-auto glass-card p-12 rounded-3xl"><h2 className="text-4xl md:text-5xl font-bold mb-4">Ready to Build Your Next AI Product?</h2><p className="text-gray-300 text-lg mb-8">Let's turn your idea into a scalable AI-powered solution.</p><a href="#contact" className="btn-primary px-8 py-4 rounded-full text-xl font-bold inline-block">🚀 Start Your Project</a></div></section>);
+    
+    const Footer = () => (<footer className="py-10 border-t border-white/10 text-center text-gray-400"><div className="flex justify-center gap-6 mb-4"><a href="#" className="hover:text-cyan-400"><i className="fab fa-linkedin text-xl"></i></a><a href="#" className="hover:text-cyan-400"><i className="fab fa-github text-xl"></i></a><a href="#" className="hover:text-cyan-400"><i className="fab fa-twitter text-xl"></i></a></div><p>© 2025 Abdulghani Ibrahim — AI Engineer & Full Stack Developer. Abu Dhabi, UAE.</p></footer>);
+    
+    // Main App
+    const App = () => {
+      useEffect(() => {
+        document.title = "Abdulghani Ibrahim | AI Engineer & Full Stack Dev | UAE";
+      }, []);
+      return (<div className="overflow-hidden"><Navbar /><Hero /><Services /><Projects /><About /><TechStack /><WhyMe /><Testimonials /><Contact /><FinalCTA /><Footer /></div>);
+    };
+    
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
